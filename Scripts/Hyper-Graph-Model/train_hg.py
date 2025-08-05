@@ -1,15 +1,16 @@
+import os 
+import yaml 
+# pytorch 
+import torch 
+# TrackML_HG 
+from TrackML_HG.base import HGCA
+from TrackML_HG.dataset import PCDataset
+# pytorch_lightning
+from pytorch_lightning import Trainer
+from pytorch_lightning.callbacks import ModelCheckpoint,RichProgressBar
+from pytorch_lightning.loggers import TensorBoardLogger
+
 if __name__ == "__main__":
-    import os 
-    import yaml 
-    # pytorch 
-    import torch 
-    # TrackML_HG 
-    from TrackML_HG.base import HGCA
-    from TrackML_HG.dataset import PCDataset
-    # pytorch_lightning
-    from pytorch_lightning import Trainer
-    from pytorch_lightning.callbacks import ModelCheckpoint,RichProgressBar
-    from pytorch_lightning.loggers import TensorBoardLogger
     
     with open( 'Hypergraph-Model.yml' , 'r' ) as f : 
         hparams = yaml.safe_load(f)
